@@ -1,0 +1,209 @@
+<Window x:Class="FEP.WPF.Views.SensorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Sensor Detail" Height="600" Width="800"
+        Style="{StaticResource TechWindowStyle}"
+        WindowStartupLocation="CenterOwner">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="44"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="24"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{StaticResource HeaderGradient}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+            <Grid Margin="12,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="statusIndicator" Width="10" Height="10" Fill="{StaticResource AccentRedBrush}" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="txtTitle" Text="SENSOR" FontSize="16" FontWeight="Bold" Foreground="{StaticResource AccentCyanBrush}"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="btnSave" Content="Save" Style="{StaticResource TechButton}" Margin="4,0" Click="BtnSave_Click"/>
+                    <Button x:Name="btnStopSave" Content="Stop" Style="{StaticResource TechButton}" Margin="4,0" Click="BtnStopSave_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1" Margin="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: Position Data -->
+            <Border Grid.Column="0" Background="{StaticResource SecondaryDarkBrush}" CornerRadius="4" Margin="0,0,4,0" Padding="12">
+                <StackPanel>
+                    <TextBlock Text="POSITION DATA" FontSize="11" Foreground="{StaticResource AccentCyanBrush}" FontWeight="Bold" Margin="0,0,0,12"/>
+
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Raw X:" Style="{StaticResource TechLabel}"/>
+                        <TextBlock x:Name="txtRawX" Grid.Column="1" Text="0" Style="{StaticResource DataValue}"/>
+                    </Grid>
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Raw Y:" Style="{StaticResource TechLabel}"/>
+                        <TextBlock x:Name="txtRawY" Grid.Column="1" Text="0" Style="{StaticResource DataValue}"/>
+                    </Grid>
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Raw Z:" Style="{StaticResource TechLabel}"/>
+                        <TextBlock x:Name="txtRawZ" Grid.Column="1" Text="0" Style="{StaticResource DataValue}"/>
+                    </Grid>
+
+                    <Separator Background="{StaticResource BorderBrush}" Margin="0,12"/>
+
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="SR (m):" Style="{StaticResource TechLabel}"/>
+                        <TextBlock x:Name="txtSR" Grid.Column="1" Text="0.0" Style="{StaticResource DataValue}"/>
+                    </Grid>
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="AZ (deg):" Style="{StaticResource TechLabel}"/>
+                        <TextBlock x:Name="txtAZ" Grid.Column="1" Text="0.000" Style="{StaticResource DataValue}"/>
+                    </Grid>
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="EL (deg):" Style="{StaticResource TechLabel}"/>
+                        <TextBlock x:Name="txtEL" Grid.Column="1" Text="0.000" Style="{StaticResource DataValue}"/>
+                    </Grid>
+
+                    <Separator Background="{StaticResource BorderBrush}" Margin="0,12"/>
+
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Latitude:" Style="{StaticResource TechLabel}"/>
+                        <TextBlock x:Name="txtLat" Grid.Column="1" Text="--" Style="{StaticResource DataValue}"/>
+                    </Grid>
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Longitude:" Style="{StaticResource TechLabel}"/>
+                        <TextBlock x:Name="txtLon" Grid.Column="1" Text="--" Style="{StaticResource DataValue}"/>
+                    </Grid>
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Height:" Style="{StaticResource TechLabel}"/>
+                        <TextBlock x:Name="txtHeight" Grid.Column="1" Text="--" Style="{StaticResource DataValue}"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Right: Status and Settings -->
+            <Border Grid.Column="1" Background="{StaticResource SecondaryDarkBrush}" CornerRadius="4" Margin="4,0,0,0" Padding="12">
+                <StackPanel>
+                    <TextBlock Text="STATUS &amp; SETTINGS" FontSize="11" Foreground="{StaticResource AccentCyanBrush}" FontWeight="Bold" Margin="0,0,0,12"/>
+
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Avail:" Style="{StaticResource TechLabel}"/>
+                        <TextBlock x:Name="txtAvail" Grid.Column="1" Text="--" Style="{StaticResource DataValue}"/>
+                    </Grid>
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="TagTime:" Style="{StaticResource TechLabel}"/>
+                        <TextBlock x:Name="txtTagTime" Grid.Column="1" Text="--" Style="{StaticResource DataValue}"/>
+                    </Grid>
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Timeout:" Style="{StaticResource TechLabel}"/>
+                        <TextBlock x:Name="txtTimeout" Grid.Column="1" Text="--" Foreground="{StaticResource AccentOrangeBrush}" FontFamily="Consolas"/>
+                    </Grid>
+
+                    <Separator Background="{StaticResource BorderBrush}" Margin="0,12"/>
+
+                    <TextBlock Text="COMMUNICATION" FontSize="10" Foreground="{StaticResource TextMutedBrush}" FontWeight="Bold" Margin="0,0,0,8"/>
+
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Type:" Style="{StaticResource TechLabel}"/>
+                        <TextBlock x:Name="txtCommType" Grid.Column="1" Text="--" Style="{StaticResource DataValue}"/>
+                    </Grid>
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="Port:" Style="{StaticResource TechLabel}"/>
+                        <TextBlock x:Name="txtPort" Grid.Column="1" Text="--" Style="{StaticResource DataValue}"/>
+                    </Grid>
+                    <Grid Margin="0,4">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="80"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="BaudRate:" Style="{StaticResource TechLabel}"/>
+                        <TextBlock x:Name="txtBaudRate" Grid.Column="1" Text="--" Style="{StaticResource DataValue}"/>
+                    </Grid>
+
+                    <Separator Background="{StaticResource BorderBrush}" Margin="0,12"/>
+
+                    <TextBlock Text="DATA LOG" FontSize="10" Foreground="{StaticResource TextMutedBrush}" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <TextBox x:Name="txtLog" Style="{StaticResource TechTextBox}" Height="120"
+                             IsReadOnly="True" VerticalScrollBarVisibility="Auto"
+                             TextWrapping="Wrap" FontSize="10"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Bottom Controls -->
+        <Border Grid.Row="2" Background="{StaticResource SecondaryDarkBrush}" Margin="12,0,12,8" CornerRadius="4" Padding="8">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="COM Settings" Style="{StaticResource TechButton}" Margin="4,0" Click="BtnComSettings_Click"/>
+                <Button Content="Reset" Style="{StaticResource TechButton}" Margin="4,0" Click="BtnReset_Click"/>
+                <Button Content="Close" Style="{StaticResource TechButton}" Margin="4,0" Click="BtnClose_Click"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="3" Background="{StaticResource TertiaryDarkBrush}">
+            <TextBlock x:Name="txtWindowStatus" Text="Ready" Foreground="{StaticResource TextMutedBrush}" Margin="8,0" VerticalAlignment="Center" FontSize="10"/>
+        </Border>
+    </Grid>
+</Window>

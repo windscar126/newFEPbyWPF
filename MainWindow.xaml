@@ -1,0 +1,165 @@
+<Window x:Class="FEP.WPF.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="FEP - Front End Processor" Height="800" Width="1280"
+        Style="{StaticResource TechWindowStyle}"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="28"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header Bar -->
+        <Border Grid.Row="0" Background="{StaticResource HeaderGradient}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
+                    <TextBlock Text="&#x25C6;" Foreground="{StaticResource AccentCyanBrush}" FontSize="18" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBlock Text="FEP" FontSize="20" FontWeight="Bold" Foreground="{StaticResource AccentCyanBrush}" VerticalAlignment="Center"/>
+                    <TextBlock Text=" | Front End Processor" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="4,0,0,2"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="16,0">
+                    <TextBlock x:Name="txtTime" Text="00:00:00.000" FontFamily="Consolas" FontSize="16" Foreground="{StaticResource AccentGreenBrush}" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="220"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Navigation Panel -->
+            <Border Grid.Column="0" Background="{StaticResource SecondaryDarkBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,1,0">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="8">
+                        <TextBlock Text="SYSTEMS" FontSize="10" Foreground="{StaticResource TextMutedBrush}" Margin="8,8,0,4" FontWeight="Bold"/>
+
+                        <!-- System buttons -->
+                        <Button x:Name="btnGps" Content="&#x1F4E1; GPS" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnGps_Click"/>
+                        <Button x:Name="btnTPQA" Content="&#x1F4E1; TPQA Radar" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnTPQA_Click"/>
+                        <Button x:Name="btnTPQB" Content="&#x1F4E1; TPQB Radar" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnTPQB_Click"/>
+                        <Button x:Name="btnTOAME" Content="&#x1F4E1; TOAME" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnTOAME_Click"/>
+                        <Button x:Name="btnOptic3" Content="&#x1F4E1; Optic3" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnOptic3_Click"/>
+
+                        <TextBlock Text="C-BAND" FontSize="10" Foreground="{StaticResource TextMutedBrush}" Margin="8,12,0,4" FontWeight="Bold"/>
+                        <Button x:Name="btnCBand1" Content="&#x1F4E1; CBand1" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnCBand1_Click"/>
+                        <Button x:Name="btnCBand2" Content="&#x1F4E1; CBand2" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnCBand2_Click"/>
+
+                        <TextBlock Text="TELEMETRY" FontSize="10" Foreground="{StaticResource TextMutedBrush}" Margin="8,12,0,4" FontWeight="Bold"/>
+                        <Button x:Name="btnTM1" Content="&#x1F4E1; TM1" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnTM1_Click"/>
+                        <Button x:Name="btnTM2" Content="&#x1F4E1; TM2" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnTM2_Click"/>
+
+                        <TextBlock Text="FIRE CONTROL" FontSize="10" Foreground="{StaticResource TextMutedBrush}" Margin="8,12,0,4" FontWeight="Bold"/>
+                        <Button x:Name="btnFire" Content="&#x1F3AF; Fire Control" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnFire_Click"/>
+                        <Button x:Name="btnIRU1" Content="&#x1F3AF; IRU1" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnIRU1_Click"/>
+                        <Button x:Name="btnIRU2" Content="&#x1F3AF; IRU2" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnIRU2_Click"/>
+
+                        <TextBlock Text="OPTICAL" FontSize="10" Foreground="{StaticResource TextMutedBrush}" Margin="8,12,0,4" FontWeight="Bold"/>
+                        <Button x:Name="btnVEGA1" Content="&#x1F52D; VEGA1" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnVEGA1_Click"/>
+                        <Button x:Name="btnVEGA2" Content="&#x1F52D; VEGA2" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnVEGA2_Click"/>
+                        <Button x:Name="btnEOTS" Content="&#x1F52D; EOTS" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnEOTS_Click"/>
+
+                        <TextBlock Text="OTHER SYSTEMS" FontSize="10" Foreground="{StaticResource TextMutedBrush}" Margin="8,12,0,4" FontWeight="Bold"/>
+                        <Button x:Name="btnBanShee" Content="&#x2708; BanShee" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnBanShee_Click"/>
+                        <Button x:Name="btnLiss" Content="&#x1F4E1; LISS" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnLiss_Click"/>
+                        <Button x:Name="btnU28" Content="&#x1F4E1; U28" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnU28_Click"/>
+                        <Button x:Name="btnUAT" Content="&#x1F4E1; UAT" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnUAT_Click"/>
+                        <Button x:Name="btnShipGps" Content="&#x1F6A2; ShipGPS" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnShipGps_Click"/>
+                        <Button x:Name="btnLayTarget" Content="&#x1F6A2; LayTarget" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnLayTarget_Click"/>
+                        <Button x:Name="btnTowTarget" Content="&#x1F6A2; TowTarget" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnTowTarget_Click"/>
+
+                        <TextBlock Text="TIMING" FontSize="10" Foreground="{StaticResource TextMutedBrush}" Margin="8,12,0,4" FontWeight="Bold"/>
+                        <Button x:Name="btnTimeCode" Content="&#x23F0; TimeCode" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnTimeCode_Click"/>
+                        <Button x:Name="btnLiftOFF" Content="&#x1F680; LiftOFF" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnLiftOFF_Click"/>
+                        <Button x:Name="btnRemote" Content="&#x1F4E1; Remote" Style="{StaticResource TechButton}" Margin="4,2" HorizontalContentAlignment="Left" Click="BtnRemote_Click"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Right Content Area -->
+            <Grid Grid.Column="1" Margin="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Dashboard Overview -->
+                <Border Grid.Row="0" Background="{StaticResource SecondaryDarkBrush}" CornerRadius="4" Margin="0,0,0,8" Padding="12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <!-- Status Cards -->
+                        <StackPanel Grid.Column="0" Margin="4">
+                            <TextBlock Text="ACTIVE SENSORS" Style="{StaticResource TechLabel}"/>
+                            <TextBlock x:Name="txtActiveSensors" Text="0 / 24" Style="{StaticResource DataValue}" FontSize="18"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="4">
+                            <TextBlock Text="PARM STATUS" Style="{StaticResource TechLabel}"/>
+                            <TextBlock x:Name="txtParmStatus" Text="WAITING" Foreground="{StaticResource AccentOrangeBrush}" FontSize="14" FontWeight="Bold"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Margin="4">
+                            <TextBlock Text="UDP PACKETS" Style="{StaticResource TechLabel}"/>
+                            <TextBlock x:Name="txtUdpCount" Text="0" Style="{StaticResource DataValue}" FontSize="18"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="3" Margin="4">
+                            <TextBlock Text="SYSTEM TIME" Style="{StaticResource TechLabel}"/>
+                            <TextBlock x:Name="txtSystemTime" Text="--:--:--.---" Style="{StaticResource DataValue}" FontSize="18"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Sensor Status Grid -->
+                <Border Grid.Row="1" Background="{StaticResource SecondaryDarkBrush}" CornerRadius="4" Padding="12">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="SENSOR STATUS OVERVIEW" FontSize="12" Foreground="{StaticResource AccentCyanBrush}" FontWeight="Bold" Margin="0,0,0,8"/>
+                        <DataGrid x:Name="dgSensorStatus" Grid.Row="1" Style="{StaticResource TechDataGrid}"
+                                  AutoGenerateColumns="False" IsReadOnly="True" HeadersVisibility="Column">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Sensor" Binding="{Binding Name}" Width="120"/>
+                                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="80"/>
+                                <DataGridTextColumn Header="X" Binding="{Binding RawX}" Width="100"/>
+                                <DataGridTextColumn Header="Y" Binding="{Binding RawY}" Width="100"/>
+                                <DataGridTextColumn Header="Z" Binding="{Binding RawZ}" Width="100"/>
+                                <DataGridTextColumn Header="SR (m)" Binding="{Binding SR, StringFormat=F1}" Width="100"/>
+                                <DataGridTextColumn Header="AZ (deg)" Binding="{Binding AZ, StringFormat=F3}" Width="100"/>
+                                <DataGridTextColumn Header="EL (deg)" Binding="{Binding EL, StringFormat=F3}" Width="100"/>
+                                <DataGridTextColumn Header="TagTime" Binding="{Binding TagTime}" Width="120"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="2" Background="{StaticResource SecondaryDarkBrush}" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+            <Grid Margin="8,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock x:Name="txtStatus" Grid.Column="0" Text="Ready" Foreground="{StaticResource TextSecondaryBrush}" VerticalAlignment="Center" FontSize="10"/>
+                <TextBlock Grid.Column="1" Text="RCCS: 15.27.255.255" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" FontSize="10" Margin="16,0"/>
+                <TextBlock Grid.Column="2" Text="FEP v2.0 WPF" Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" FontSize="10"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
